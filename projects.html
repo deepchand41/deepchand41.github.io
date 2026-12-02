@@ -8,6 +8,64 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ---- Projects layout: featured dissertation on top, others in two columns ---- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      align-items: stretch;
+    }
+    .project-card { display: flex; flex-direction: column; }
+    .project-card .project-link { margin-top: auto; align-self: flex-start; }
+    .project-card .project-image {
+      width: 100%; height: 280px; object-fit: contain;
+      background: #fff; margin: 0 0 1rem;
+    }
+
+    /* ---- Featured MSc dissertation card ---- */
+    .projects-grid .project-featured { grid-column: 1 / -1; border-color: var(--accent-light); }
+    .project-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .project-featured .project-title { font-size: 2rem; margin-bottom: 2rem; }
+    .featured-layout {
+      display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 2rem; align-items: start;
+    }
+    .project-featured figure { margin: 0; }
+    .project-featured figure img,
+    .project-featured video {
+      width: 100%; height: auto; display: block;
+      border: 1px solid var(--border); background: #000;
+    }
+    .project-featured .project-image { height: auto; object-fit: fill; margin: 0; }
+    .project-featured figcaption {
+      font-size: 0.78rem; color: var(--muted); font-style: italic; margin-top: 0.4rem;
+    }
+    .featured-heading {
+      font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600;
+      margin: 1rem 0 0.4rem;
+    }
+    .featured-list {
+      font-size: 0.9rem; color: var(--muted);
+      padding-left: 1.1rem; margin-bottom: 1rem; list-style: disc;
+    }
+    .featured-list li { margin-bottom: 0.4rem; }
+    .featured-videos {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 2rem; align-items: start; margin: 2rem 0;
+    }
+
+    @media (max-width: 768px) {
+      .projects-grid,
+      .featured-layout,
+      .featured-videos { grid-template-columns: 1fr; }
+      .project-featured .project-title { font-size: 1.6rem; }
+      .project-card .project-image { height: 220px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -38,7 +96,7 @@
 
         <div class="featured-layout">
           <figure class="featured-media">
-            <img src="images/lift_still.jpg" alt="Simulated Franka Panda robot arm grasping a red can on a table" class="project-image">
+            <img src="images/dissertation/lift_still.jpg" alt="Simulated Franka Panda robot arm grasping a red can on a table" class="project-image">
             <figcaption>The trained agent grasping the object in simulation.</figcaption>
           </figure>
 
@@ -68,12 +126,12 @@
 
         <div class="featured-videos">
           <figure>
-            <video src="images/agent_lift.mp4" poster="images/dissertation/lift_still.jpg"
+            <video src="images/dissertation/agent_lift.mp4" poster="images/dissertation/lift_still.jpg"
                    controls muted loop playsinline preload="metadata"></video>
             <figcaption>Trained agent &mdash; evaluation episode (lift task).</figcaption>
           </figure>
           <figure>
-            <video src="images/world_model_recon.mp4" poster="images/world_model_still.jpg"
+            <video src="images/dissertation/world_model_recon.mp4" poster="images/dissertation/world_model_still.jpg"
                    controls muted loop playsinline preload="metadata"></video>
             <figcaption>Ground truth &middot; posterior reconstruction &middot; open-loop dream &middot; error.</figcaption>
           </figure>
