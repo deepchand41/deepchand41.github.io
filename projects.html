@@ -30,6 +30,61 @@
 
     <div class="projects-grid">
 
+      <!-- ===== MSc DISSERTATION (featured) =====
+           Edit the title, text and GitHub link below to match your final dissertation. -->
+      <article class="project-card project-featured" id="dissertation">
+        <div class="project-eyebrow">MSc Dissertation &middot; University of West London &middot; 2026</div>
+        <h3 class="project-title">Teaching a Robot Arm to Grasp and Lift with a Learned World Model</h3>
+
+        <div class="featured-layout">
+          <figure class="featured-media">
+            <img src="images/dissertation/lift_still.jpg" alt="Simulated Franka Panda robot arm grasping a red can on a table" class="project-image">
+            <figcaption>The trained agent grasping the object in simulation.</figcaption>
+          </figure>
+
+          <div class="featured-text">
+            <p class="project-desc">
+              My MSc dissertation looks at how a robot can learn manipulation skills directly from camera images,
+              without a hand-written controller. A simulated 7-DoF Franka Emika Panda arm is trained with
+              model-based reinforcement learning to reach, grasp and lift an object from a table.
+            </p>
+
+            <h4 class="featured-heading">Approach</h4>
+            <p class="project-desc">
+              Instead of learning only from trial and error in the simulator, the agent first learns a
+              <strong>world model</strong>: a neural network that compresses each camera frame into a compact latent state
+              and predicts how that state changes when the arm moves. The control policy is then trained largely
+              inside this learned model, &ldquo;imagining&rdquo; the outcome of its actions. This makes learning far more
+              sample-efficient than model-free methods.
+            </p>
+
+            <h4 class="featured-heading">What the videos show</h4>
+            <ul class="featured-list">
+              <li><strong>Agent rollout</strong> &mdash; a full evaluation episode of the trained policy: approaching the object, aligning the gripper, grasping and lifting.</li>
+              <li><strong>World-model check</strong> &mdash; left to right: the real camera frames, the model&rsquo;s reconstruction of them, an open-loop &ldquo;dream&rdquo; where the model predicts the future on its own, and the pixel error between prediction and reality.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="featured-videos">
+          <figure>
+            <video src="images/dissertation/agent_lift.mp4" poster="images/dissertation/lift_still.jpg"
+                   controls muted loop playsinline preload="metadata"></video>
+            <figcaption>Trained agent &mdash; evaluation episode (lift task).</figcaption>
+          </figure>
+          <figure>
+            <video src="images/dissertation/world_model_recon.mp4" poster="images/dissertation/world_model_still.jpg"
+                   controls muted loop playsinline preload="metadata"></video>
+            <figcaption>Ground truth &middot; posterior reconstruction &middot; open-loop dream &middot; error.</figcaption>
+          </figure>
+        </div>
+
+        <div class="project-tags">
+          <span>Reinforcement Learning</span><span>World Models</span><span>Python</span><span>Robot Manipulation</span><span>Simulation</span>
+        </div>
+        <a href="https://github.com/deepchand41" class="project-link" target="_blank">View on GitHub &rarr;</a>
+      </article>
+
       <div class="project-card">
         <div class="project-number">01</div>
         <div class="col-lg-5">
